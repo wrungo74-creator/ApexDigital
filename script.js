@@ -1,20 +1,17 @@
 const WHATSAPP_NUMBER = "258843838675";
 
-// Dados dos 3 serviços (usados no retângulo rotativo e no modal de detalhes)
 const SERVICES = [
   {
     key: "social",
     num: "01 / 03",
     title: "Gestão de Redes Sociais",
-    shortDesc:
-      "Planeamento estratégico, criação de conteúdos e gestão consistente para fortalecer a presença da sua marca e atrair clientes nas redes sociais.",
-    modalDesc:
-      "Acompanhamento contínuo para deixar o perfil da sua marca ativo, organizado e atrativo. Orçamento negociado conforme a frequência e o volume de conteúdos.",
+    shortDesc: "Planeamento estratégico, criação de conteúdos e gestão consistente para fortalecer a presença da sua marca e atrair clientes nas redes sociais.",
+    modalDesc: "Acompanhamento contínuo para deixar o perfil da sua marca activo, organizado e atractivo. Orçamento negociado conforme a frequência e o volume de conteúdos.",
     items: [
       "Planeamento e calendário editorial alinhado ao seu negócio",
       "Criação de peças visuais e textos para redes sociais",
       "Gestão e consistência da presença digital da marca",
-      "Orçamento negociado diretamente via WhatsApp (+258 84 383 8675)"
+      "Orçamento negociado directamente via WhatsApp (+258 84 383 8675)"
     ],
     selectValue: "Gestão de Redes Sociais"
   },
@@ -22,10 +19,8 @@ const SERVICES = [
     key: "video",
     num: "02 / 03",
     title: "Edição de Vídeo & Publicidade Digital",
-    shortDesc:
-      "Produção e edição de vídeos promocionais, anúncios comerciais, reels e materiais publicitários para destacar os seus produtos e serviços.",
-    modalDesc:
-      "Vídeos curtos e materiais publicitários feitos para prender a atenção e divulgar ofertas, lançamentos e serviços. Orçamento negociado por peça ou pacote.",
+    shortDesc: "Produção e edição de vídeos promocionais, anúncios comerciais, reels e materiais publicitários para destacar os seus produtos e serviços.",
+    modalDesc: "Vídeos curtos e materiais publicitários feitos para prender a atenção e divulgar ofertas, lançamentos e serviços. Orçamento negociado por peça ou pacote.",
     items: [
       "Edição de vídeos promocionais, reels e anúncios comerciais",
       "Cortes dinâmicos, legendas e ritmo pensado para redes sociais",
@@ -38,15 +33,13 @@ const SERVICES = [
     key: "web",
     num: "03 / 03",
     title: "Criação de Sites Personalizados e Lojas Digitais",
-    shortDesc:
-      "Desenvolvimento e personalização de websites modernos e lojas digitais completas, com integração de catálogos de produtos, sistemas de encomendas, contactos via WhatsApp, pagamentos e entregas.",
-    modalDesc:
-      "Estrutura digital própria para apresentar a sua marca ou vender online com mais praticidade. Orçamento negociado de acordo com as funcionalidades necessárias.",
+    shortDesc: "Desenvolvimento e personalização de websites modernos e lojas digitais com catálogos, encomendas e contactos integrados.",
+    modalDesc: "Estrutura digital própria para apresentar a sua marca ou vender online com mais praticidade. Orçamento negociado de acordo com as funcionalidades necessárias.",
     items: [
       "Websites personalizados e lojas digitais responsivas",
       "Catálogo de produtos e fluxo de encomendas via WhatsApp",
       "Integração de contactos, pagamentos e opções de entrega",
-      "Orçamento negociado conforme o escopo do projeto"
+      "Orçamento negociado conforme o escopo do projecto"
     ],
     selectValue: "Criação de Sites Personalizados e Lojas Digitais"
   }
@@ -56,72 +49,76 @@ function buildWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-// 1. Tela de abertura (~1.1s)
-window.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {
   const splash = document.getElementById("splash-screen");
   const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
-
-  setTimeout(() => {
-    if (splash) {
-      splash.classList.add("is-hidden");
-    }
+  window.setTimeout(() => {
+    if (splash) splash.classList.add("is-hidden");
   }, 1100);
+
+  initialiseRotator();
+  initialiseModal();
+  initialiseQuoteForm();
 });
 
-// 2. Retângulo rotativo a cada 5 segundos
 let currentServiceIndex = 0;
-const rotatorBody = document.getElementById("rotator-body");
-const rotatorNum = document.getElementById("rotator-num");
-const rotatorTitle = document.getElementById("rotator-title");
-const rotatorDesc = document.getElementById("rotator-desc");
-const dots = document.querySelectorAll(".rotator-dots .dot");
+let rotatorTimer = null;
 
-function renderRotator(index) {
-  const service = SERVICES[index];
-  if (!service || !rotatorBody) return;
+function initialiseRotator() {
+  const rotatorBody = document.getElementById("rotator-body");
+  const dots = document.querySelectorAll(".rotator-dots .dot");
+  if (!rotatorBody) return;
 
-  rotatorBody.classList.add("is-fading");
+  const renderRotator = (index) => {
+    const service = SERVICES[index];
+    if (!service) return;
+    rotatorBody.classList.add("is-fading");
 
-  setTimeout(() => {
-    rotatorNum.textContent = service.num;
-    rotatorTitle.textContent = service.title;
-    rotatorDesc.textContent = service.shortDesc;
+    window.setTimeout(() => {
+      const num = document.getElementById("rotator-num");
+      const title = document.getElementById("rotator-title");
+      const desc = document.getElementById("rotator-desc");
+      if (num) num.textContent = service.num;
+      if (title) title.textContent = service.title;
+      if (desc) desc.textContent = service.shortDesc;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === index);
+        dot.setAttribute("aria-selected", idx === index ? "true" : "false");
+      });
+      rotatorBody.classList.remove("is-fading");
+    }, 160);
+  };
 
-    dots.forEach((dot, idx) => {
-      dot.classList.toggle("active", idx === index);
-    });
-
-    rotatorBody.classList.remove("is-fading");
-  }, 180);
-}
-
-dots.forEach((dot) => {
-  dot.addEventListener("click", () => {
-    const idx = Number(dot.dataset.index);
-    currentServiceIndex = idx;
+  const selectService = (index) => {
+    currentServiceIndex = (index + SERVICES.length) % SERVICES.length;
     renderRotator(currentServiceIndex);
-  });
-});
+    if (rotatorTimer) window.clearInterval(rotatorTimer);
+    rotatorTimer = window.setInterval(() => {
+      currentServiceIndex = (currentServiceIndex + 1) % SERVICES.length;
+      renderRotator(currentServiceIndex);
+    }, 5000);
+  };
 
-if (rotatorBody) {
-  rotatorBody.addEventListener("click", () => {
-    const activeService = SERVICES[currentServiceIndex];
-    if (activeService) {
-      openServiceModal(activeService.key);
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => selectService(Number(dot.dataset.index)));
+  });
+
+  rotatorBody.addEventListener("click", () => openServiceModal(SERVICES[currentServiceIndex].key));
+  rotatorBody.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openServiceModal(SERVICES[currentServiceIndex].key);
     }
   });
+
+  rotatorTimer = window.setInterval(() => {
+    currentServiceIndex = (currentServiceIndex + 1) % SERVICES.length;
+    renderRotator(currentServiceIndex);
+  }, 5000);
 }
 
-setInterval(() => {
-  currentServiceIndex = (currentServiceIndex + 1) % SERVICES.length;
-  renderRotator(currentServiceIndex);
-}, 5000);
-
-// 3. Modal de Detalhes do Serviço & Avisos
 const modal = document.getElementById("info-modal");
 const modalClose = document.getElementById("modal-close");
 const modalBadge = document.getElementById("modal-badge");
@@ -135,7 +132,7 @@ function openModal({ badge, title, desc, items, ctaText, onCtaClick }) {
   modalBadge.textContent = badge;
   modalTitle.textContent = title;
   modalDesc.textContent = desc;
-  modalList.innerHTML = "";
+  modalList.replaceChildren();
 
   items.forEach((txt) => {
     const li = document.createElement("li");
@@ -146,49 +143,47 @@ function openModal({ badge, title, desc, items, ctaText, onCtaClick }) {
   modalCta.textContent = ctaText;
   modalCta.onclick = onCtaClick;
   modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  modalClose?.focus();
 }
 
 function closeModal() {
-  if (modal) {
-    modal.hidden = true;
-  }
+  if (modal) modal.hidden = true;
+  document.body.style.overflow = "";
 }
 
 function openServiceModal(serviceKey) {
-  const service = SERVICES.find((s) => s.key === serviceKey);
+  const service = SERVICES.find((item) => item.key === serviceKey);
   if (!service) return;
 
   openModal({
-    badge: "Orçamento negociado",
+    badge: "ORÇAMENTO NEGOCIADO",
     title: service.title,
     desc: service.modalDesc,
     items: service.items,
     ctaText: "Negociar orçamento no WhatsApp",
     onCtaClick: () => {
       const selectEl = document.getElementById("service-select");
-      if (selectEl) {
-        selectEl.value = service.selectValue;
-      }
-      const msg = `Olá Apex Digital! Quero negociar um orçamento para: ${service.title}.`;
-      window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
+      if (selectEl) selectEl.value = service.selectValue;
+      const message = `Olá Apex Digital! Quero negociar um orçamento para: ${service.title}.`;
+      window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
     }
   });
 }
 
 function openAcademyNotice(courseName) {
   openModal({
-    badge: "Apex Academy • Em breve",
+    badge: "APEX ACADEMY · EM BREVE",
     title: courseName,
-    desc: "Este curso da Apex Academy está em preparação (com futura integração à EscalePay) e será lançado em breve.",
+    desc: "Este curso da Apex Academy está em preparação, com futura integração à EscalePay, e será anunciado quando estiver disponível.",
     items: [
       "Conteúdo prático focado em aplicação real",
-      "Novidades anunciadas em breve pela Apex Digital",
-      "Dúvidas ou interesse antecipado podem ser tratados no WhatsApp (+258 84 383 8675)"
+      "Novidades anunciadas pelos canais oficiais da Apex Digital",
+      "Dúvidas ou interesse antecipado podem ser tratados pelo WhatsApp"
     ],
-    ctaText: "Falar no WhatsApp (+258 84 383 8675)",
+    ctaText: "Falar no WhatsApp",
     onCtaClick: () => {
-      const msg = `Olá Apex Digital! Tenho interesse no curso "${courseName}" da Apex Academy quando lançar.`;
-      window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
+      window.open(buildWhatsAppUrl(`Olá Apex Digital! Tenho interesse no curso "${courseName}" da Apex Academy.`), "_blank", "noopener,noreferrer");
     }
   });
 }
@@ -196,53 +191,47 @@ function openAcademyNotice(courseName) {
 function showSocialNotice(event, networkName) {
   event.preventDefault();
   openModal({
-    badge: "Redes sociais",
+    badge: "REDES SOCIAIS",
     title: `${networkName} da Apex Digital`,
-    desc: `A nossa página oficial no ${networkName} será adicionada numa próxima atualização. Enquanto isso, o atendimento principal funciona direto pelo +258 84 383 8675.`,
+    desc: `A página oficial no ${networkName} será adicionada numa próxima actualização. Por enquanto, o atendimento principal funciona pelo WhatsApp.`,
     items: [
-      "WhatsApp e chamadas diretas: +258 84 383 8675",
-      "Pagamentos acordados pelo mesmo número: +258 84 383 8675",
-      "Atendimento em Moçambique — Maputo — Matola"
+      "WhatsApp e chamadas: +258 84 383 8675",
+      "Atendimento em Moçambique — Maputo — Matola",
+      "Os canais oficiais serão divulgados quando estiverem activos"
     ],
-    ctaText: "Abrir assistência no WhatsApp",
+    ctaText: "Abrir WhatsApp",
     onCtaClick: () => {
-      window.open(
-        buildWhatsAppUrl("Olá Apex Digital! Gostaria de falar com a assistência."),
-        "_blank",
-        "noopener,noreferrer"
-      );
+      window.open(buildWhatsAppUrl("Olá Apex Digital! Gostaria de falar com a assistência."), "_blank", "noopener,noreferrer");
     }
   });
 }
 
-if (modalClose) {
-  modalClose.addEventListener("click", closeModal);
-}
+modalClose?.addEventListener("click", closeModal);
+modal?.addEventListener("click", (event) => {
+  if (event.target === modal) closeModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && modal && !modal.hidden) closeModal();
+});
 
-if (modal) {
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      closeModal();
-    }
-  });
-}
+function initialiseQuoteForm() {
+  const quoteForm = document.getElementById("quote-form");
+  if (!quoteForm) return;
 
-// 4. Formulário de orçamento enviando direto para o WhatsApp
-const quoteForm = document.getElementById("quote-form");
-if (quoteForm) {
-  quoteForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
+  quoteForm.addEventListener("submit", (event) => {
+    event.preventDefault();
     const name = document.getElementById("client-name").value.trim();
     const service = document.getElementById("service-select").value;
     const details = document.getElementById("project-details").value.trim();
 
-    const text =
-      `Olá Apex Digital! Meu nome/marca é: ${name}.\n` +
+    if (!name || !details) return;
+
+    const message =
+      `Olá Apex Digital! O meu nome/nome da marca é: ${name}.\n` +
       `Serviço: ${service}\n` +
       `Detalhes: ${details}\n` +
-      `Gostaria de negociar o orçamento (Moçambique — Maputo — Matola).`;
+      `Gostaria de negociar um orçamento (Moçambique — Maputo — Matola).`;
 
-    window.open(buildWhatsAppUrl(text), "_blank", "noopener,noreferrer");
+    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   });
 }
