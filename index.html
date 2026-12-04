@@ -3,78 +3,492 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#070b14" />
+  <meta name="theme-color" content="#05070D" />
   <title>Apex Digital — Ideias fortes. Presença digital à altura.</title>
-  <meta name="description" content="Apex Digital em Moçambique — soluções de design, vídeo, redes sociais e websites para marcas e negócios." />
+  <meta name="description" content="Apex Digital — estúdio criativo digital em Moçambique (Maputo e Matola). Gestão de redes sociais, edição de vídeo e publicidade, websites e lojas digitais." />
+
+  <!-- Partilha (WhatsApp, Facebook, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:site_name" content="Apex Digital" />
+  <meta property="og:title" content="Apex Digital — A tua marca merece impacto." />
+  <meta property="og:description" content="Redes sociais, vídeo & publicidade, websites e lojas digitais. Maputo · Matola · Moçambique." />
+  <meta property="og:url" content="https://wrungo74-creator.github.io/ApexDigital/" />
+  <meta property="og:image" content="https://wrungo74-creator.github.io/ApexDigital/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <div id="splash-screen" class="splash-screen" aria-hidden="true"><div class="splash-inner"><div class="splash-mark">A<span>.</span></div><p class="splash-tagline">THINK. CREATE. GROW.</p><div class="splash-bar"><span></span></div></div></div>
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
 
-  <header class="site-header">
-    <div class="container header-content">
-      <a href="#inicio" class="brand-link" aria-label="Apex Digital — Início"><span class="brand-symbol">A<span>.</span></span><span class="brand-text"><strong>APEX<span>DIGITAL</span></strong><small>MATOLA · MAPUTO · MOÇAMBIQUE</small></span></a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
-      <nav class="nav-links" id="site-nav" aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#academy">Academy</a><a href="#sobre">Sobre</a><a href="#contacto" class="nav-cta">Pedir orçamento <b>↗</b></a></nav>
-      <a class="mobile-cta" href="#contacto" aria-label="Pedir orçamento">↗</a>
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Apex Digital — voltar ao início">
+        <picture>
+          <source srcset="assets/img/apex-mark.webp" type="image/webp" />
+          <img src="assets/img/apex-mark.png" alt="" width="367" height="287" class="brand-mark" />
+        </picture>
+        <span class="brand-text"><b>APEX</b><small>DIGITAL</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#servicos"><i>01</i>Serviços</a></li>
+          <li><a href="#portfolio"><i>02</i>Portfólio</a></li>
+          <li><a href="#academy"><i>03</i>Academy</a></li>
+          <li><a href="#sobre"><i>04</i>Sobre</a></li>
+          <li><a href="#contacto"><i>05</i>Contactos</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contacto" class="btn btn-primary btn-sm header-cta">Pedir orçamento <span class="btn-arrow" aria-hidden="true">↗</span></a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-toggle-lines" aria-hidden="true"></span>
+      </button>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <main id="inicio">
-    <section class="hero">
-      <div class="hero-grid-lines" aria-hidden="true"></div><div class="hero-glow glow-a"></div><div class="hero-glow glow-b"></div>
-      <div class="container hero-grid">
+  <!-- Menu móvel (ecrã inteiro) -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Menu móvel">
+      <ul>
+        <li><a href="#servicos">Serviços <i>01</i></a></li>
+        <li><a href="#portfolio">Portfólio <i>02</i></a></li>
+        <li><a href="#academy">Academy <i>03</i></a></li>
+        <li><a href="#sobre">Sobre <i>04</i></a></li>
+        <li><a href="#contacto">Contactos <i>05</i></a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="#contacto" class="btn btn-primary btn-full">Pedir orçamento <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      <p class="mono">+258 84 383 8675 · Maputo · Matola</p>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow"><i></i> ESTÚDIO CRIATIVO DIGITAL · MOÇAMBIQUE</span>
-          <h1>A tua marca merece<br /><em>mais do que presença.</em><br />Merece impacto<span class="blue-dot">.</span></h1>
-          <p class="hero-subtitle">Design, vídeo e tecnologia para transformar ideias em experiências digitais que fazem a tua marca destacar-se.</p>
-          <div class="hero-actions"><a href="#servicos" class="btn btn-primary">Explorar serviços <span>↗</span></a><a href="#contacto" class="btn btn-ghost">Falar com a Apex <span>→</span></a></div>
-          <div class="hero-stats"><div><strong>03<span>+</span></strong><small>ÁREAS CRIATIVAS</small></div><i></i><div><strong>01<span>:</span></strong><small>IDEIA, VÁRIAS POSSIBILIDADES</small></div><i></i><div><strong>100<span>%</span></strong><small>FOCO NO TEU PROJECTO</small></div></div>
+          <p class="tag reveal">Estúdio criativo digital · Maputo / Matola</p>
+          <h1 id="hero-title" class="hero-title reveal">A tua marca merece mais do que presença. Merece <em class="serif">impacto.</em></h1>
+          <p class="hero-lead reveal">Design, vídeo e tecnologia para transformar ideias em experiências digitais que fazem a tua marca destacar-se.</p>
+          <div class="hero-actions reveal">
+            <a href="#contacto" class="btn btn-primary">Pedir orçamento <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            <a href="#servicos" class="btn btn-ghost">Ver serviços <span class="btn-arrow" aria-hidden="true">↓</span></a>
+          </div>
+          <dl class="hero-meta reveal">
+            <div><dt>Social</dt><dd>Redes sociais</dd></div>
+            <div><dt>Motion</dt><dd>Vídeo &amp; anúncios</dd></div>
+            <div><dt>Web</dt><dd>Sites &amp; lojas</dd></div>
+          </dl>
         </div>
-        <aside class="hero-visual" aria-label="Imagem de destaque da Apex Digital">
-          <div class="hero-image-wrap"><img class="hero-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=88" alt="Espaço de trabalho criativo com computador e ferramentas digitais" /><div class="image-shade"></div><div class="image-caption"><span class="caption-mark">A<span>.</span></span><span><b>IDEIAS EM MOVIMENTO</b><small>DESIGN · DIGITAL · EXPERIÊNCIA</small></span></div></div>
-          <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div>
-          <div class="floating-note note-top"><span class="note-icon">✳</span><span><b>CRIATIVIDADE</b><small>com intenção</small></span></div>
-          <div class="floating-note note-bottom"><span class="note-icon">⌘</span><span><b>TECNOLOGIA</b><small>com propósito</small></span></div>
-          <div class="hero-index">A / 026 <span>CREATIVE DIGITAL STUDIO</span></div>
-        </aside>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70"
+                 srcset="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=500&q=70 500w,
+                         https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70 900w"
+                 sizes="(min-width:1024px) 520px, 90vw" alt="" width="900" height="900" fetchpriority="high" data-fallback />
+          </div>
+          <svg class="hero-lines" viewBox="0 0 560 560" fill="none" preserveAspectRatio="xMidYMid meet">
+            <polyline class="draw" points="40,520 280,40 520,520" stroke="#273145" stroke-width="1" />
+            <polyline class="draw" points="100,520 280,160 460,520" stroke="#1C2433" stroke-width="1" />
+            <polyline points="0,560 280,0 560,560" stroke="#2F7BF0" stroke-opacity=".35" stroke-dasharray="3 6" />
+            <line x1="0" y1="520" x2="560" y2="520" stroke="#273145" />
+            <line x1="280" y1="0" x2="280" y2="560" stroke="#1C2433" stroke-dasharray="2 6" />
+            <circle cx="280" cy="40" r="5" fill="#5BA2FF" />
+            <circle class="pulse" cx="280" cy="40" r="14" stroke="#5BA2FF" stroke-opacity=".5" />
+            <circle cx="40" cy="520" r="3" fill="#9AA3B2" />
+            <circle cx="520" cy="520" r="3" fill="#9AA3B2" />
+          </svg>
+          <picture>
+            <source srcset="assets/img/apex-mark.webp" type="image/webp" />
+            <img class="hero-mark" src="assets/img/apex-mark.png" alt="" width="367" height="287" />
+          </picture>
+          <span class="coord coord-top">APEX · 0°</span>
+          <span class="coord coord-left">MPT 25.96°S</span>
+          <span class="coord coord-right">32.58°E</span>
+          <span class="chip chip-1"><i>01</i><svg viewBox="0 0 24 24"><use href="#i-social" /></svg>Social</span>
+          <span class="chip chip-2"><i>02</i><svg viewBox="0 0 24 24"><use href="#i-video" /></svg>Motion</span>
+          <span class="chip chip-3"><i>03</i><svg viewBox="0 0 24 24"><use href="#i-web" /></svg>Web</span>
+        </div>
       </div>
-      <div class="hero-bottom-line"><span>APEX DIGITAL</span><span>THINK · CREATE · GROW</span><span>01 — 05</span></div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="hl">THINK</span><b>Λ</b><span>CREATE</span><b>Λ</b><span class="hl">GROW</span><b>Λ</b>
+          <span>THINK</span><b>Λ</b><span class="hl">CREATE</span><b>Λ</b><span>GROW</span><b>Λ</b>
+          <span class="hl">THINK</span><b>Λ</b><span>CREATE</span><b>Λ</b><span class="hl">GROW</span><b>Λ</b>
+          <span>THINK</span><b>Λ</b><span class="hl">CREATE</span><b>Λ</b><span>GROW</span><b>Λ</b>
+        </div>
+      </div>
     </section>
 
-    <section id="servicos" class="section services-section"><div class="container">
-      <div class="section-heading-row"><div class="section-header"><span class="section-tag">01 / O QUE FAZEMOS</span><h2>Ideias transformadas<br /><em>em soluções digitais.</em></h2></div><p class="section-intro">Ajudamos negócios a comunicar melhor, apresentar os seus produtos e construir uma presença digital mais forte.</p></div>
-      <div class="services-grid">
-        <article class="service-card" data-service="social"><div class="service-image"><img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=900&q=85" alt="Criação de conteúdos para redes sociais"/><span class="image-count">01 / SOCIAL</span><span class="service-icon">◎</span></div><div class="service-content"><span class="card-kicker">PRESENÇA DIGITAL</span><h3>Gestão de Redes Sociais</h3><p>Planeamento, criação de conteúdos e gestão consistente para fortalecer a presença da tua marca.</p><button type="button" class="card-btn" onclick="openServiceModal('social')">Explorar serviço <span>↗</span></button></div></article>
-        <article class="service-card featured-card" data-service="video"><div class="service-image"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85" alt="Equipamento e ambiente de edição de vídeo"/><span class="image-count">02 / MOTION</span><span class="service-icon">▶</span><span class="featured-label">CRIATIVIDADE EM MOVIMENTO</span></div><div class="service-content"><span class="card-kicker">CONTEÚDO & PUBLICIDADE</span><h3>Edição de Vídeo & Publicidade</h3><p>Vídeos promocionais, anúncios comerciais e reels que dão movimento às tuas ideias.</p><button type="button" class="card-btn" onclick="openServiceModal('video')">Explorar serviço <span>↗</span></button></div></article>
-        <article class="service-card" data-service="web"><div class="service-image"><img src="https://images.unsplash.com/photo-1547655101-4c4e4b4c2a9f?auto=format&fit=crop&w=900&q=85" alt="Interface de website em computador"/><span class="image-count">03 / WEB</span><span class="service-icon">⌘</span></div><div class="service-content"><span class="card-kicker">TECNOLOGIA & NEGÓCIO</span><h3>Websites & Lojas Digitais</h3><p>Sites modernos para apresentar marcas, organizar catálogos e receber encomendas online.</p><button type="button" class="card-btn" onclick="openServiceModal('web')">Explorar serviço <span>↗</span></button></div></article>
+    <!-- ============ SERVIÇOS ============ -->
+    <section class="section" id="servicos" aria-labelledby="servicos-title">
+      <div class="container">
+        <span class="section-num" aria-hidden="true">01</span>
+        <div class="section-head">
+          <div>
+            <p class="tag reveal">01 / O que fazemos</p>
+            <h2 id="servicos-title" class="reveal">Ideias transformadas em <em class="serif">soluções digitais.</em></h2>
+          </div>
+          <p class="section-intro reveal">Ajudamos negócios a comunicar melhor, apresentar os seus produtos e construir uma presença digital mais forte.</p>
+        </div>
+
+        <div class="bento">
+          <!-- Vídeo (destaque) -->
+          <article class="service-card service-card--feature reveal" data-service="video">
+            <div class="service-visual">
+              <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1100&q=70"
+                   srcset="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=70 600w,
+                           https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1100&q=70 1100w"
+                   sizes="(min-width:1024px) 680px, 92vw" alt="Ambiente de edição de vídeo com ecrã e equipamento" width="1100" height="700" loading="lazy" decoding="async" data-fallback />
+              <div class="visual-shade" aria-hidden="true"></div>
+              <div class="ui-video" aria-hidden="true">
+                <span class="ui-rec">● REC</span>
+                <span class="ui-tc">00:00:14:22</span>
+                <span class="ui-play"></span>
+                <div class="ui-timeline">
+                  <span class="ui-playhead"></span>
+                  <div class="ui-track"><i style="--w:18%"></i><i class="b" style="--w:30%"></i><i style="--w:14%"></i><i class="b" style="--w:22%"></i><i style="--w:12%"></i></div>
+                  <div class="ui-track"><i style="--w:40%"></i><i style="--w:26%"></i><i class="b" style="--w:30%"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="service-body">
+              <div class="service-top"><span class="mono">02 / Motion</span><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video" /></svg></span></div>
+              <h3>Edição de Vídeo &amp; Publicidade</h3>
+              <p>Vídeos promocionais, anúncios comerciais e reels que dão movimento às tuas ideias.</p>
+              <button type="button" class="service-link" data-service-open="video">Ver detalhes <span aria-hidden="true">↗</span><span class="sr-only"> sobre Edição de Vídeo &amp; Publicidade</span></button>
+            </div>
+            <span class="card-line" aria-hidden="true"></span>
+          </article>
+
+          <!-- Social -->
+          <article class="service-card reveal" data-service="social">
+            <div class="service-visual">
+              <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=700&q=70"
+                   srcset="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=450&q=70 450w,
+                           https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=700&q=70 700w"
+                   sizes="(min-width:1024px) 260px, (min-width:768px) 45vw, 92vw" alt="Telemóvel com aplicações de redes sociais" width="700" height="700" loading="lazy" decoding="async" data-fallback />
+              <div class="visual-shade" aria-hidden="true"></div>
+              <div class="ui-grid" aria-hidden="true">
+                <i class="b"></i><i></i><i class="w"></i><i class="t"></i><i class="b"></i><i></i><i></i><i class="w"></i><i class="b"></i>
+              </div>
+              <span class="ui-pill" aria-hidden="true">+ alcance</span>
+            </div>
+            <div class="service-body">
+              <div class="service-top"><span class="mono">01 / Social</span><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-social" /></svg></span></div>
+              <h3>Gestão de Redes Sociais</h3>
+              <p>Planeamento, criação de conteúdos e gestão consistente para fortalecer a presença da tua marca.</p>
+              <button type="button" class="service-link" data-service-open="social">Ver detalhes <span aria-hidden="true">↗</span><span class="sr-only"> sobre Gestão de Redes Sociais</span></button>
+            </div>
+            <span class="card-line" aria-hidden="true"></span>
+          </article>
+
+          <!-- Web -->
+          <article class="service-card reveal" data-service="web">
+            <div class="service-visual">
+              <img src="https://images.unsplash.com/photo-1547655101-4c4e4b4c2a9f?auto=format&fit=crop&w=700&q=70"
+                   srcset="https://images.unsplash.com/photo-1547655101-4c4e4b4c2a9f?auto=format&fit=crop&w=450&q=70 450w,
+                           https://images.unsplash.com/photo-1547655101-4c4e4b4c2a9f?auto=format&fit=crop&w=700&q=70 700w"
+                   sizes="(min-width:1024px) 260px, (min-width:768px) 45vw, 92vw" alt="Interface de website num computador" width="700" height="700" loading="lazy" decoding="async" data-fallback />
+              <div class="visual-shade" aria-hidden="true"></div>
+              <div class="ui-browser" aria-hidden="true">
+                <div class="ui-browser-bar"><i></i><i></i><i></i><u></u></div>
+                <div class="ui-browser-hero"></div>
+                <div class="ui-browser-prods"><i></i><i></i><i></i></div>
+                <span class="ui-cart">Encomendar</span>
+              </div>
+            </div>
+            <div class="service-body">
+              <div class="service-top"><span class="mono">03 / Web</span><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-web" /></svg></span></div>
+              <h3>Websites &amp; Lojas Digitais</h3>
+              <p>Sites modernos para apresentar marcas, organizar catálogos e receber encomendas online.</p>
+              <button type="button" class="service-link" data-service-open="web">Ver detalhes <span aria-hidden="true">↗</span><span class="sr-only"> sobre Websites &amp; Lojas Digitais</span></button>
+            </div>
+            <span class="card-line" aria-hidden="true"></span>
+          </article>
+
+          <div class="bento-cta reveal">
+            <p><span aria-hidden="true">✳ </span>Precisas de algo diferente? <span class="muted">Vamos conversar sobre a tua ideia.</span></p>
+            <a href="#contacto" class="btn btn-ghost">Falar com a Apex <span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
-      <div class="service-footnote"><span class="footnote-symbol">✳</span><span>PRECISAS DE ALGO DIFERENTE?</span><a href="#contacto">Vamos conversar sobre a tua ideia <b>↗</b></a></div>
-    </div></section>
+    </section>
 
-    <section class="statement-band"><div class="container statement-content"><span class="statement-symbol">A.</span><p>O teu negócio tem potencial.<br /><strong>Vamos torná-lo impossível de ignorar.</strong></p><span class="statement-side">APEX DIGITAL / 2026</span></div></section>
+    <!-- ============ DECLARAÇÃO ============ -->
+    <section class="statement" aria-label="Declaração Apex Digital">
+      <div class="container">
+        <p class="statement-text reveal"><span class="dim">O teu negócio tem potencial.</span> Vamos torná-lo impossível de ignorar<img src="assets/img/apex-mark.png" alt="" width="367" height="287" loading="lazy" /></p>
+        <div class="statement-row"><span class="mono">Apex Digital / <span data-year>2026</span></span><span class="mono">Think · Create · Grow</span></div>
+      </div>
+    </section>
 
-    <section id="portfolio" class="section portfolio-section"><div class="container">
-      <div class="section-heading-row"><div class="section-header"><span class="section-tag">02 / PORTFÓLIO</span><h2>O próximo projecto<br /><em>pode ser o teu.</em></h2></div><p class="section-intro">A nossa galeria será construída com projectos reais. Preferimos mostrar trabalho verdadeiro a preencher espaço com exemplos inventados.</p></div>
-      <div class="portfolio-empty"><div class="portfolio-empty-art"><div class="empty-orbit orbit-a"></div><div class="empty-orbit orbit-b"></div><div class="empty-monogram">A<span>.</span></div><span class="empty-cross cross-a">✳</span><span class="empty-cross cross-b">✣</span><span class="empty-code">PROJECTS / LOADING NEXT CHAPTER</span></div><div class="portfolio-empty-copy"><span class="coming-label"><i></i> GALERIA EM CONSTRUÇÃO</span><h3>Estamos a preparar<br />algo que vale a pena ver.</h3><p>Assim que os primeiros projectos estiverem concluídos, esta área vai ganhar vida com imagens, detalhes e pequenas galerias de cada trabalho.</p><a href="#contacto" class="text-link">Quero fazer parte desta galeria <b>↗</b></a></div></div>
-    </div></section>
+    <!-- ============ PORTFÓLIO ============ -->
+    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <span class="section-num" aria-hidden="true">02</span>
+        <div class="section-head">
+          <div>
+            <p class="tag reveal">02 / Portfólio</p>
+            <h2 id="portfolio-title" class="reveal">O próximo projecto <em class="serif">pode ser o teu.</em></h2>
+          </div>
+          <p class="section-intro reveal">A galeria será construída só com projectos reais. Preferimos mostrar trabalho verdadeiro a preencher espaço com exemplos inventados.</p>
+        </div>
 
-    <section id="academy" class="section section-alt academy-section"><div class="container"><div class="academy-box"><div class="academy-main"><span class="section-tag">03 / APRENDER & EVOLUIR</span><span class="badge-soon">EM PREPARAÇÃO</span><h2>Apex <em>Academy</em></h2><p>Formações práticas para quem quer aprender, desenvolver competências e ganhar autonomia no mundo digital. Futura integração com <strong>EscalePay</strong>.</p><span class="academy-footnote">CONHECIMENTO QUE ABRE POSSIBILIDADES.</span></div><div class="academy-courses"><button type="button" class="course-item" onclick="openAcademyNotice('Como criar websites')"><span class="course-number">01</span><span class="course-title">Como criar websites</span><span class="course-status">Em breve ↗</span></button><button type="button" class="course-item" onclick="openAcademyNotice('Como criar flyers e cartazes profissionais')"><span class="course-number">02</span><span class="course-title">Flyers e cartazes profissionais</span><span class="course-status">Em breve ↗</span></button><button type="button" class="course-item" onclick="openAcademyNotice('Como editar vídeos')"><span class="course-number">03</span><span class="course-title">Como editar vídeos</span><span class="course-status">Em breve ↗</span></button></div></div></div></section>
+        <!-- Estado vazio (aparece enquanto não houver projectos em script.js) -->
+        <div class="pf-empty" id="pf-empty">
+          <ul class="pf-slots" aria-label="Espaços reservados para projectos futuros">
+            <li class="pf-slot pf-slot--first corner-marks reveal"><span class="mono">Espaço 01 — reservado</span><span class="pf-slot-tri" aria-hidden="true"></span><span class="mono">Próximo projecto</span></li>
+            <li class="pf-slot reveal"><span class="mono">Espaço 02 — reservado</span><span class="pf-slot-tri" aria-hidden="true"></span><span class="mono">—</span></li>
+            <li class="pf-slot reveal"><span class="mono">Espaço 03 — reservado</span><span class="pf-slot-tri" aria-hidden="true"></span><span class="mono">—</span></li>
+          </ul>
+          <div class="pf-bar">
+            <p class="pf-counter"><span id="pf-count">00</span><small>Projectos publicados</small></p>
+            <a href="#contacto" class="btn btn-primary">Quero fazer parte da galeria <span class="btn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
 
-    <section id="sobre" class="section about-section"><div class="container about-layout"><div class="about-copy"><span class="section-tag">04 / QUEM SOMOS</span><h2>Não seguimos o digital.<br /><em>Criamos possibilidades.</em></h2><p>A <strong>Apex Digital</strong> é uma iniciativa focada em soluções criativas e tecnológicas para empreendedores e negócios. Ajudamos marcas a posicionarem-se melhor, comunicarem com clareza e explorarem oportunidades no ambiente digital.</p><p>Actuamos em Moçambique, com atendimento remoto em Maputo e Matola. Cada projecto é acompanhado de forma próxima, transparente e com orçamento negociado à medida.</p><a href="#contacto" class="text-link">Vamos conversar sobre o teu projecto <b>↗</b></a></div><div class="about-visual"><div class="about-visual-top"><span>APEX DIGITAL</span><span>EST. 2026</span></div><div class="about-big-a">A<span>.</span></div><div class="about-grid-decoration"></div><div class="about-visual-bottom"><b>THINK. CREATE. GROW.</b><small>MATOLA · MAPUTO · MOZAMBIQUE</small></div></div><div class="about-highlights"><div class="highlight-card"><span class="highlight-icon">⌖</span><div><strong>Base em Moçambique</strong><span>Maputo · Matola<br />Atendimento remoto/digital</span></div></div><div class="highlight-card"><span class="highlight-icon">↗</span><div><strong>Contacto directo</strong><span>+258 84 383 8675<br />WhatsApp e chamadas</span></div></div><div class="highlight-card"><span class="highlight-icon">✳</span><div><strong>Orçamento flexível</strong><span>Propostas negociadas<br />conforme cada projecto</span></div></div></div></div></section>
+        <!-- Galeria (preenchida automaticamente pelo script.js) -->
+        <div class="pf-live" id="pf-live" hidden>
+          <div class="pf-carousel" id="pf-carousel" role="region" aria-roledescription="carrossel" aria-label="Projectos em destaque">
+            <div class="pf-stage" id="pf-stage" aria-live="polite"></div>
+            <div class="pf-controls">
+              <div class="pf-dots" id="pf-dots" role="group" aria-label="Escolher projecto"></div>
+              <div class="pf-buttons">
+                <button type="button" class="icon-btn" id="pf-pause" aria-label="Pausar carrossel">❚❚</button>
+                <button type="button" class="icon-btn" id="pf-prev" aria-label="Projecto anterior">←</button>
+                <button type="button" class="icon-btn" id="pf-next" aria-label="Projecto seguinte">→</button>
+              </div>
+            </div>
+          </div>
+          <ul class="pf-grid" id="pf-grid" aria-label="Todos os projectos"></ul>
+        </div>
+      </div>
+    </section>
 
-    <section id="contacto" class="section section-alt contact-section"><div class="container"><div class="section-heading-row"><div class="section-header"><span class="section-tag">05 / CONTACTOS</span><h2>Vamos tirar a tua<br /><em>ideia do papel?</em></h2></div><p class="section-intro">Conta-nos o que estás a planear. Vamos perceber as necessidades do teu projecto e encontrar uma solução adequada.</p></div><div class="contact-grid"><div class="contact-info"><div class="info-card contact-main-card"><span class="card-kicker">FALE DIRECTAMENTE CONNOSCO</span><div class="contact-icon">↗</div><h3>Uma boa ideia<br />começa com uma conversa.</h3><p class="phone-number">+258 84 383 8675</p><p class="info-desc">WhatsApp, chamadas e contacto para negociação de projectos.</p><div class="direct-buttons"><a href="https://wa.me/258843838675?text=Ol%C3%A1%20Apex%20Digital!%20Gostaria%20de%20negociar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Chamar no WhatsApp ↗</a><a href="tel:+258843838675" class="btn btn-secondary">Ligar agora</a></div></div><div class="info-card contact-extra"><div><span class="extra-icon">⌖</span><span><b>ONDE ESTAMOS</b><small>Moçambique · Maputo · Matola<br />Atendimento remoto/digital</small></span></div><div><span class="extra-icon">◎</span><span><b>REDES SOCIAIS</b><small>Os canais oficiais serão anunciados em breve.</small></span></div><div class="social-placeholders"><a href="#contacto" class="social-chip" onclick="showSocialNotice(event, 'Instagram')">Instagram <span>↗</span></a><a href="#contacto" class="social-chip" onclick="showSocialNotice(event, 'Facebook')">Facebook <span>↗</span></a></div></div></div>
-      <form id="quote-form" class="quote-form"><div class="form-heading"><span class="form-step">NOVO PROJECTO / 01</span><h3>Vamos falar do teu projecto.</h3><p>Preenche os campos e continua a conversa no WhatsApp.</p></div><div class="form-group"><label for="client-name">O teu nome ou nome da marca</label><input type="text" id="client-name" name="clientName" placeholder="Ex.: Loja Nova Era / Carlos" required /></div><div class="form-group"><label for="service-select">Serviço pretendido</label><select id="service-select" name="service" required><option value="Gestão de Redes Sociais">Gestão de Redes Sociais</option><option value="Edição de Vídeo & Publicidade Digital">Edição de Vídeo & Publicidade Digital</option><option value="Criação de Sites Personalizados e Lojas Digitais">Criação de Sites Personalizados e Lojas Digitais</option></select></div><div class="form-group"><label for="project-details">O que precisas de desenvolver?</label><textarea id="project-details" name="details" rows="4" placeholder="Conta-nos brevemente sobre o teu objectivo, prazo ou ideia..." required></textarea></div><button type="submit" class="btn btn-primary btn-full">Enviar pedido pelo WhatsApp <span>↗</span></button><p class="form-privacy">O formulário abre o WhatsApp com a mensagem preenchida. Não guardamos os dados neste site.</p></form>
-    </div></div></section>
+    <!-- ============ ACADEMY (secção clara) ============ -->
+    <section class="section section--light" id="academy" aria-labelledby="academy-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="tag reveal">03 / Aprender &amp; evoluir <span class="badge">Em preparação</span></p>
+            <h2 id="academy-title" class="reveal">Apex <em class="serif">Academy.</em></h2>
+          </div>
+          <p class="section-intro reveal">Formações práticas para quem quer ganhar autonomia no mundo digital. Futura integração com <strong>EscalePay</strong>.</p>
+        </div>
+
+        <ol class="areas">
+          <li class="area reveal"><span class="area-num" aria-hidden="true">01</span><h3>Websites</h3><p>Criar e publicar o teu próprio site, do zero até estar online.</p><span class="area-status">Área planeada</span></li>
+          <li class="area reveal"><span class="area-num" aria-hidden="true">02</span><h3>Design gráfico</h3><p>Flyers e cartazes com aspecto profissional.</p><span class="area-status">Área planeada</span></li>
+          <li class="area reveal"><span class="area-num" aria-hidden="true">03</span><h3>Edição de vídeo</h3><p>Cortes, ritmo e legendas pensados para redes sociais.</p><span class="area-status">Área planeada</span></li>
+        </ol>
+
+        <div class="academy-cta reveal">
+          <p><strong>Ainda não há cursos abertos.</strong> Deixa o teu contacto e avisamos quando a primeira formação estiver pronta.</p>
+          <a class="btn btn-primary" target="_blank" rel="noopener noreferrer"
+             href="https://wa.me/258843838675?text=Ol%C3%A1%20Apex%20Digital!%20Quero%20ser%20avisado%20quando%20a%20Apex%20Academy%20abrir.">Avisa-me quando abrir <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="section about" id="sobre" aria-labelledby="sobre-title">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="tag reveal">04 / Quem somos</p>
+          <h2 id="sobre-title" class="reveal">Não seguimos o digital. <em class="serif">Criamos possibilidades.</em></h2>
+          <p class="reveal">A <strong>Apex Digital</strong> é uma iniciativa focada em soluções criativas e tecnológicas para empreendedores e negócios. Ajudamos marcas a posicionarem-se melhor, comunicarem com clareza e explorarem oportunidades no ambiente digital.</p>
+          <p class="reveal">Actuamos em Moçambique, com atendimento remoto em Maputo e Matola. Cada projecto é acompanhado de forma próxima, transparente e com orçamento negociado à medida.</p>
+        </div>
+
+        <ol class="principles">
+          <li class="reveal"><span class="p-num">01</span><div><h3>Think</h3><p>Percebemos o teu negócio e o teu público antes de criar.</p></div></li>
+          <li class="reveal"><span class="p-num">02</span><div><h3>Create</h3><p>Design, vídeo e código com intenção — nada é só decoração.</p></div></li>
+          <li class="reveal"><span class="p-num">03</span><div><h3>Grow</h3><p>Presença consistente que ajuda a tua marca a crescer.</p></div></li>
+        </ol>
+
+        <ul class="facts">
+          <li class="fact reveal"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg></span><div><strong>Base em Moçambique</strong><span>Maputo · Matola · atendimento remoto</span></div></li>
+          <li class="fact reveal"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg></span><div><strong>Contacto directo</strong><span>+258 84 383 8675 · WhatsApp e chamadas</span></div></li>
+          <li class="fact reveal"><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark" /></svg></span><div><strong>Orçamento flexível</strong><span>Propostas negociadas para cada projecto</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTOS ============ -->
+    <section class="section contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="container">
+        <span class="section-num" aria-hidden="true">05</span>
+        <div class="section-head">
+          <div>
+            <p class="tag reveal">05 / Contactos</p>
+            <h2 id="contacto-title" class="reveal">Vamos tirar a tua <em class="serif">ideia do papel?</em></h2>
+          </div>
+          <p class="section-intro reveal">Conta-nos o que estás a planear. Vamos perceber as necessidades do teu projecto e encontrar uma solução adequada.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel corner-marks reveal">
+            <div>
+              <p class="mono">Fala directamente connosco</p>
+              <a class="contact-phone" href="tel:+258843838675">+258 84 383 8675</a>
+              <p class="muted">WhatsApp, chamadas e negociação de projectos.</p>
+              <div class="contact-buttons">
+                <a class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer"
+                   href="https://wa.me/258843838675?text=Ol%C3%A1%20Apex%20Digital!%20Gostaria%20de%20negociar%20um%20or%C3%A7amento.">Chamar no WhatsApp <span class="btn-arrow" aria-hidden="true">↗</span></a>
+                <a class="btn btn-ghost" href="tel:+258843838675">Ligar agora</a>
+              </div>
+            </div>
+            <dl class="contact-info">
+              <div><dt>Onde estamos</dt><dd>Maputo · Matola<br />Atendimento remoto</dd></div>
+              <div><dt>Redes sociais</dt><dd>Instagram e Facebook<br /><span class="muted">em breve</span></dd></div>
+            </dl>
+          </div>
+
+          <form class="quote-form reveal" id="quote-form" novalidate>
+            <p class="tag">Novo projecto</p>
+            <h3>Vamos falar do teu projecto.</h3>
+
+            <div class="form-step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div class="field">
+                <label for="client-name">O teu nome ou nome da marca</label>
+                <input type="text" id="client-name" name="clientName" placeholder="Ex.: Loja Nova Era / Carlos" autocomplete="name" required aria-describedby="err-name" />
+                <p class="field-error" id="err-name" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <fieldset class="field">
+                <legend>Serviço pretendido</legend>
+                <div class="pills">
+                  <label class="pill"><input type="radio" name="service" value="Gestão de Redes Sociais" checked /><span>Redes Sociais</span></label>
+                  <label class="pill"><input type="radio" name="service" value="Edição de Vídeo &amp; Publicidade" /><span>Vídeo &amp; Publicidade</span></label>
+                  <label class="pill"><input type="radio" name="service" value="Websites &amp; Lojas Digitais" /><span>Websites &amp; Lojas</span></label>
+                  <label class="pill"><input type="radio" name="service" value="Outro projecto" /><span>Outro</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="form-step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div class="field">
+                <label for="project-details">O que precisas de desenvolver?</label>
+                <textarea id="project-details" name="details" rows="4" placeholder="Conta-nos brevemente o objectivo, o prazo ou a ideia…" required aria-describedby="err-details"></textarea>
+                <p class="field-error" id="err-details" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Enviar pedido pelo WhatsApp <span class="btn-arrow" aria-hidden="true">↗</span></button>
+            <p class="form-note">O formulário abre o WhatsApp com a mensagem preenchida. Não guardamos dados neste site.</p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand-block"><a href="#inicio" class="footer-brand"><span class="footer-mark">A<span>.</span></span><span><strong>APEX<span>DIGITAL</span></strong><small>Venha ser digital. Venha evoluir connosco.</small></span></a><p>Ideias, criatividade e tecnologia ao serviço de marcas que querem crescer.</p></div><div class="footer-column"><b>EXPLORAR</b><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#academy">Academy</a><a href="#sobre">Sobre a Apex</a></div><div class="footer-column"><b>CONTACTO</b><a href="https://wa.me/258843838675" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="tel:+258843838675">+258 84 383 8675</a><span>Maputo · Matola</span></div><div class="footer-cta"><span>PRONTO PARA COMEÇAR?</span><h3>Vamos criar<br /><em>algo marcante.</em></h3><a href="#contacto" class="btn btn-primary">Falar com a Apex ↗</a></div></div><div class="footer-bottom"><span>MOÇAMBIQUE · MAPUTO · MATOLA</span><span>© <span id="year"></span> APEX DIGITAL. TODOS OS DIREITOS RESERVADOS.</span><span>THINK · CREATE · GROW</span></div></div></footer>
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <a href="#inicio" class="brand" aria-label="Apex Digital — voltar ao início">
+            <img src="assets/img/apex-mark.png" alt="" width="367" height="287" class="brand-mark" loading="lazy" />
+            <span class="brand-text"><b>APEX</b><small>DIGITAL</small></span>
+          </a>
+          <p>Ideias, criatividade e tecnologia ao serviço de marcas que querem crescer. Venha ser digital — venha evoluir connosco.</p>
+        </div>
+        <nav class="footer-col" aria-label="Rodapé — explorar">
+          <p class="footer-label">Explorar</p>
+          <a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#academy">Academy</a><a href="#sobre">Sobre a Apex</a>
+        </nav>
+        <div class="footer-col">
+          <p class="footer-label">Contacto</p>
+          <a href="https://wa.me/258843838675" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a href="tel:+258843838675">+258 84 383 8675</a>
+          <span>Maputo · Matola</span>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Pronto para começar?</p>
+          <a href="#contacto" class="btn btn-primary">Falar com a Apex <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="wordmark" aria-hidden="true">APEX<span>.</span>DIGITAL</p>
+      <div class="footer-bottom">
+        <span class="mono">© <span data-year>2026</span> Apex Digital · Moçambique</span>
+        <span class="mono">Think · Create · Grow</span>
+        <a href="#inicio" class="icon-btn" aria-label="Voltar ao topo">↑</a>
+      </div>
+    </div>
+  </footer>
 
-  <a href="https://wa.me/258843838675?text=Ol%C3%A1%20Apex%20Digital!%20Preciso%20de%20assist%C3%AAncia." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Assistência no WhatsApp da Apex Digital"><span class="wa-dot"></span><span>WhatsApp</span></a>
-  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden><div class="modal-card"><button type="button" class="modal-close" id="modal-close" aria-label="Fechar janela">✕</button><span id="modal-badge" class="modal-badge">Orçamento negociado</span><h3 id="modal-title">Título</h3><p id="modal-desc" class="modal-desc"></p><ul id="modal-list" class="modal-list"></ul><div class="modal-footer"><button type="button" id="modal-cta" class="btn btn-primary btn-full">Negociar orçamento no WhatsApp</button></div></div></div>
-  <script src="script.js"></script>
+  <a href="https://wa.me/258843838675?text=Ol%C3%A1%20Apex%20Digital!%20Preciso%20de%20assist%C3%AAncia." target="_blank" rel="noopener noreferrer" class="whatsapp-float" id="whatsapp-float" aria-label="Falar com a Apex Digital no WhatsApp"><span class="wa-dot" aria-hidden="true"></span>WhatsApp</a>
+
+  <!-- Janela de detalhes de serviço -->
+  <dialog class="dialog" id="info-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-card">
+      <button type="button" class="icon-btn dialog-close" data-close aria-label="Fechar">✕</button>
+      <p class="tag" id="dialog-badge">Orçamento negociado</p>
+      <h3 id="dialog-title">Serviço</h3>
+      <p class="dialog-desc" id="dialog-desc"></p>
+      <ul class="dialog-list" id="dialog-list"></ul>
+      <div class="dialog-actions">
+        <a class="btn btn-primary" id="dialog-cta" target="_blank" rel="noopener noreferrer" href="https://wa.me/258843838675">Negociar orçamento no WhatsApp <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <button type="button" class="btn btn-ghost" id="dialog-form">Preencher formulário</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Janela de projecto (mini galeria) -->
+  <dialog class="dialog dialog--project" id="project-dialog" aria-labelledby="project-title">
+    <div class="dialog-card">
+      <button type="button" class="icon-btn dialog-close" data-close aria-label="Fechar">✕</button>
+      <figure class="project-figure">
+        <img id="project-image" src="data:," alt="" />
+        <figcaption class="mono" id="project-counter">1 / 1</figcaption>
+      </figure>
+      <div class="project-nav">
+        <button type="button" class="icon-btn" id="project-prev" aria-label="Imagem anterior">←</button>
+        <button type="button" class="icon-btn" id="project-next" aria-label="Imagem seguinte">→</button>
+      </div>
+      <p class="tag" id="project-meta"></p>
+      <h3 id="project-title">Projecto</h3>
+      <p class="dialog-desc" id="project-desc"></p>
+    </div>
+  </dialog>
+
+  <!-- Ícones SVG reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-social" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 10l5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 9h20M9 13l-2 2 2 2M15 13l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
