@@ -59,9 +59,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 1100);
 
   initialiseRotator();
+  initialiseMobileMenu();
   initialiseModal();
   initialiseQuoteForm();
 });
+
+function initialiseMobileMenu() {
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("site-nav");
+  if (!toggle || !nav) return;
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "✕" : "☰";
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "☰";
+    toggle.setAttribute("aria-label", "Abrir menu");
+  }));
+}
 
 let currentServiceIndex = 0;
 let rotatorTimer = null;
